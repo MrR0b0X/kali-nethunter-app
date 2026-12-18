@@ -92,9 +92,7 @@ public class NetHunterFragment extends Fragment {
                 sharedpreferences = requireActivity().getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
 
                 boolean iswatch = requireActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
-                boolean snowfall = iswatch
-                        ? sharedpreferences.getBoolean("snowfall_enabled", false)
-                        : sharedpreferences.getBoolean("snowfall_enabled", true);
+                boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", true);
 
                 if (iswatch) searchItem.setVisible(false);
 
@@ -282,8 +280,7 @@ public class NetHunterFragment extends Fragment {
 
     private void trigger_snowfall() {
         sharedpreferences = requireActivity().getSharedPreferences("com.offsec.nethunter", Context.MODE_PRIVATE);
-        boolean iswatch = requireActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
-        boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", !iswatch);
+        boolean snowfall = sharedpreferences.getBoolean("snowfall_enabled", true);
         if (snowfall) {
             sharedpreferences.edit().putBoolean("snowfall_enabled", false).apply();
             snowfallButton.setIcon(R.drawable.snowflake_trigger_bw);

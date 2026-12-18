@@ -675,10 +675,8 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
         hideMenuItemIfExists(4);
 
         String model = Build.HARDWARE;
-        Boolean snowfall;
+        Boolean snowfall = prefs.getBoolean("snowfall_enabled", true);
         if (iswatch) {
-            snowfall = prefs.getBoolean("snowfall_enabled", false);
-
             // Safe index-based hiding
             //hideMenuItemById(R.id.terminal_item);
             hideMenuItemById(R.id.settings_item);
@@ -696,8 +694,6 @@ public class AppNavHomeActivity extends AppCompatActivity implements KaliGPSUpda
             hideMenuItemById(R.id.pineapple_item);
             hideMenuItemById(R.id.can_item);
             hideMenuItemById(R.id.wearhunter_item);
-        } else {
-            snowfall = prefs.getBoolean("snowfall_enabled", true);
         }
 
         // watch: "Settings" at the end of the section menu stands in for the overflow button
